@@ -49,8 +49,13 @@
                     </td>
                     <td>Rp {{ number_format($brg->harga_satuan, 0, ',', '.') }}</td>
                     <td>
-                        <a href="#" style="color: #f39c12; text-decoration: none; margin-right: 10px;">Edit</a>
-                        <a href="#" style="color: #e74c3c; text-decoration: none;">Hapus</a>
+                        <a href="/barang/{{ $brg->id }}/edit" style="color: #f39c12; text-decoration: none; margin-right: 10px; font-weight: bold;">Edit</a>
+    
+                            <form action="/barang/{{ $brg->id }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                        <button type="submit" style="background: none; border: none; color: #e74c3c; cursor: pointer; text-decoration: none; font-weight: bold; font-size: 16px; padding: 0;" onclick="return confirm('Yakin ingin menghapus bahan ini dari sistem?')">Hapus</button>
+                        </form>
                     </td>
                 </tr>
                 @empty
